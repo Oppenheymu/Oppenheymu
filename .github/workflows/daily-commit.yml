@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: 检出仓库代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # 需要完整历史，保证后面的 pull --rebase 正常工作
           fetch-depth: 0
