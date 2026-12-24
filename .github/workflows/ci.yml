@@ -49,6 +49,15 @@ jobs:
           USERNAME: Oppenheymu
           SETTING_JSON: .github/assets/profile-3d-contrib.json
 
+      # 补充步骤：上游只统计个人名下仓库，这里汇总个人 + 组织公开仓库的 star/fork 并覆盖到 SVG
+      # 如需统计私有仓库，可添加 secrets.STATS_PAT（read:org + repo）
+      - name: 汇总组织 star/fork 并写入 SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_PAT || secrets.GITHUB_TOKEN }}
+          USERNAME: Oppenheymu
+          ORGS: Koishi-CE,TextCraft-War,NapukettoDev,OppenApps,Kuro-Bridge,TrueHorizon-Dev,SilexMC
+        run: node .github/scripts/patch-stats.js profile-3d-contrib
+
       # 第三步：将生成的 3D 资源合并移动到 dist 目录中，便于统一发布
       - name: 整合所有 SVG 文件至 dist 目录
         run: |
